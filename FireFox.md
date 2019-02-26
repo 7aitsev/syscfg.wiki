@@ -101,7 +101,7 @@ anything but it helps to minimize tracking.
 
 ##### [Google search link fix](https://addons.mozilla.org/en-US/firefox/addon/google-search-link-fix/)
 
-[Github] [https://github.com/palant/searchlinkfix]
+[Github](https://github.com/palant/searchlinkfix)
 
 Google's search results contain tracking links that tell to the engine where a user goes (on which search result they
 click). The add-on cuts all unwanted stuff from a link so a user can copy or or open it.
