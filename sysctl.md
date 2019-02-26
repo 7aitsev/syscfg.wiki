@@ -31,9 +31,13 @@ This ArchWiki guide on [sysctl configuration][aw_sysctl] is a good way to start.
 
 *   `kernel.suid_dumpable`: controls if the core can be dumped from a setuid program
 
+    Starting from version 4.20.12 the option no longer availiable.
+
     * [What does `kernel.suid_dumpable` mean?](https://serverfault.com/q/56800)
 
 *   `net.core.bpf_jit_enable`: controls the use of BPF Just in Time (JIT) compiler
+
+    Starting from version 4.20.12 the option no longer availiable.
 
 *   `fs.protected_hardlinks` & `fs.protected_symlinks`: protect hard and soft links
 
