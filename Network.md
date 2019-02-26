@@ -1,7 +1,6 @@
 # Network
 
-My notes on network configuration to make my life easier. I'm definitely missing something here, but it's better than
-nothing.
+My notes on network configuration to make my life easier. I'm definitely missing something here, but it's better than nothing.
 
 This is mostly based on the [Network Configuration][nc] page and other guides on ArchWiki.
 
@@ -56,9 +55,9 @@ ff02::2   ip6-allrouters
 ff02::3   ip6-allhosts
 ```
 
-I don't have any problems with either 127.0.1.1 or 127.0.0.1 for FQDN. But the latter is widely used though the former is in every `hosts` file examples. In fact, it doesn't matter, because I'm using *nss-myhostname* plug-in (see below). For compatibility I keep the file under `/etc/` anyway.
+I don't have any problems with either 127.0.1.1 or 127.0.0.1 for FQDN. But the latter is widely used though the former is in every `hosts` file examples. In fact, it doesn't matter, because I'm using *nss-myhostname* plug-in (see below). For compatibility and for developing purposes I keep the file under `/etc/` anyway.
 
-At this point, I need to configure `/etc/nsswitch.conf`. The thing is, I'm using `systemd-resoved` in stub mode (recommended)  for domain names resolving. Arch Linux ships with the following configuration:
+At this point, I need to configure `/etc/nsswitch.conf`. The thing is, I'm using `systemd-resoved` in stub mode (recommended) for domain names resolving. Arch Linux ships with the following configuration:
 
 ```
 passwd: files mymachines systemd
@@ -67,7 +66,7 @@ shadow: files
 
 publickey: files
 
-hosts: files mymachines resolve [!UNAVAIL=return] dns myhostname
+hosts: files mymachines myhostname resolve [!UNAVAIL=return] dns
 networks: files
 
 protocols: files
@@ -78,10 +77,9 @@ rpc: files
 netgroup: files
 ```
 
-The file above has *nss-resolve*, *nss-myhostname* and *nss-mymachines* plug-in modules for the NSS functionality. `dns` and `myhostname` are used as a fallback if `resolve` fails. When considering those plug-ins it can be seen that `myhostname` completely replaces all needs for `/etc/hosts` (see `nss-myhostname(8)`) for basic network setup. So the `files` source could be removed, and `myhostname` - prepended at the beginning. There is a duplication of functionality between `resolve` and `myhostname`, but the latter shows the exact IP address if the machine is connected. So it's more useful as it shows not just loopback address for the hostname. And if `systemd-resolve` is shut down, `myhostname` still works. Note that if `resolve` fails, then the `dns` source will be used, i.e. `/etc/resolv.conf`. But in the stub mode `systemd-resolved` places in this file the `nameserver 127.0.0.53` line. That address is a local DNS stub listener that provides `systemd-resolved`.
+The file above has *nss-resolve*, *nss-myhostname* and *nss-mymachines* plug-in modules for the NSS functionality. `dns` is used as a fallback if `resolve` fails. When considering those plug-ins it can be seen that `myhostname` completely replaces all needs for `/etc/hosts` (see `nss-myhostname(8)`) for basic network setup. So the `files` source could be removed, and `myhostname` - prepended at the beginning. There is a duplication of functionality between `resolve` and `myhostname`, but the latter shows the exact IP address if the machine is connected. So it's more useful as it shows not just loopback address for the hostname. And if `systemd-resolve` is shut down, `myhostname` still works. Note that if `resolve` fails, then the `dns` source will be used, i.e. `/etc/resolv.conf`. But in the stub mode `systemd-resolved` places in this file the `nameserver 127.0.0.53` line. That address is a local DNS stub listener that provides `systemd-resolved`.
 
-Another little thing I found: if `/etc/hosts` is present, and there is an FQDN record that distinguishable from 127.0.0.1
-(just to make things more obvious), then `resolve` plug-in will use the record and resolve this FQDN to the specified IP. For example, let's consider that `/etc/hosts` contains the following line only:
+Another little thing I found: if `/etc/hosts` is present, and there is an FQDN record that distinguishable from 127.0.0.1 (just to make things more obvious), then `resolve` plug-in will use the record and resolve this FQDN to the specified IP. For example, let's consider that `/etc/hosts` contains the following line only:
 
 ```
 127.0.0.3 laptop.localhost laptop
@@ -98,6 +96,8 @@ getent -s hosts:resolve ahosts laptop
 
 It is now obvious that `resolve` does use the `/etc/hosts` for some reason.
 
+UPD: turns out there is `ReadEtcHosts=` option in a configuration of `systemd-resolved`, and the option is enabled by default.
+
 Commands:
 
 * get IP from NSS (test its configuration): `getent ahosts <DOMAIN>`
@@ -113,8 +113,12 @@ See also:
 
 ### DNS Resolver
 
-It's easy to configure `systemd-resolved`. There are four operation modes for the resolver. The recommended mode lies in using the system DNS stub file. To activate the mode, run `ln -sfv /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf`.
+It's easy to configure `systemd-resolved`. There are four operation modes for the resolver. The recommended mode lies in using the system DNS stub file. To activate the mode, run
 
+```sh
+systemctl enable --now systemd-resolved.service && sleep 1
+ln -sfv /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf`
+```
 
 Unfortunately, the desired DNS servers can't be used persistently over multiple WiFi connections, because DHCP client overrides those settings every time. Probably my lack of knowledge is a cause. Anyway, there are solutions I come up with:
 
@@ -122,7 +126,7 @@ Unfortunately, the desired DNS servers can't be used persistently over multiple 
 2. Run `resolvectl dns wifi0 <DNS_SERVER>` after connecting to WiFi.
 3. Set up network manager to use desired DNS servers.
 
-The first method is not for me - I don't want to use additional software. DHCP is implemented almost everywhere, even in iwd (next section) it will be sooner or later [source][ytiwd]. The second seems like some kind of a hack. The latest is not good either, but I don't know how to set DNS servers any better. In fact, if I would use `systemd-networked` as a network manager, it is possible to set everything just as I want. But I voted for *NetworkManager*...
+The first method is not for me - I don't want to use additional software. DHCP is implemented almost everywhere, even in iwd (next section) it will be sooner or later ([source][ytiwd]). The second seems like some kind of a hack. The latest is not good either, but I don't know how to set DNS servers any better. In fact, if I would use `systemd-networked` as a network manager, it is possible to set everything just as I want. But I voted for *NetworkManager*...
 
 Well, going forward, NetworkManager places connection profiles under `/etc/NetworkManager/system-connections/` (see `nm-settings(5)`). Each target profile has settings group called `ipv4`. Under that group, put the lines:
 
@@ -265,7 +269,7 @@ Here is an example of those error messages:
 Authenticate/Decrypt packet error: bad packet ID (may be a replay): [ #9 / time = (1524730596) Thu Apr 26 10:16:36 2018 ] -- see the man page entry for --no-replay and --replay-window for more info or silence this warning with --mute-replay-warnings
 ```
 
-I didn't have those errors when I used Slackware. Long story short, as the error message suggests, all I needed was adding `mute-replay-warnings` to the server's config file. And the reason why the server gets the errors was because of my WiFi driver - `rtl8xxxu`. Let's look to the OpenVPN man page about `mute-replay-warnings`. Well, it says:
+I didn't have those errors when I used Slackware. Long story short, as the error message suggests, all I needed was adding `mute-replay-warnings` to the server's config file. And the reason why the server gets the errors was because of my WiFi driver - `rtl8xxxu`. Let's look at the OpenVPN man page about `mute-replay-warnings`. Well, it says:
 
 > Silence the output of replay warnings, which are a common *false alarm* on WiFi networks
 >
