@@ -240,6 +240,15 @@ Other useful add-ons for me:
 * [Octotree](https://addons.mozilla.org/en-US/firefox/addon/octotree/)
 * [Grammarly for Firefox](https://addons.mozilla.org/en-US/firefox/addon/grammarly-1/)
 
+Where to test:
+
+* http://ip-check.info/
+* https://browserprint.info/test
+* https://audiofingerprint.openwpm.com/
+* https://browserleaks.com/canvas
+* https://browseraudit.com/test
+* https://panopticlick.eff.org/
+
 UI settings walk-through:
 
 * General
