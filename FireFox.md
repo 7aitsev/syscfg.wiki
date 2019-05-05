@@ -79,6 +79,40 @@ The file has to be placed in the [profile directory][profile_directory], which i
 
 ---
 
+##### [CanvasBlocker][canvasblocker]
+
+[GitHub][canvasblocker_hp]
+
+The add-on allows being a unique web user per each domain. It's able to
+fake a whole bunch of JavaScript APIs which are used to fingerprint your
+browser. As a result, the browser *is* unique, but only per domain and
+during your browsing session, and nothing is broken. All nuances are
+completely customizable. The cool thing is the configuration is not
+hard, but for some reason, my favorite option for enabling a persistent
+mode of faking the API is under "Expert mode". I agree with the author
+of [the article][3_orig] that changing fingerprinting on the fly is not
+a good idea (the non-persistent mode - the default).
+
+[canvasblocker]: https://addons.mozilla.org/en-US/firefox/addon/canvasblocker/
+[canvasblocker_hp]: https://github.com/kkapsner/CanvasBlocker
+
+---
+
+##### [Chameleon][chameleon]
+
+[GitHub][chameleon_hp]
+
+One of the add-ons which makes you wonder how on earth is this completely
+free? The main feature of the add-on: set up a clever strategy for changing
+User-Agent of your browser. It can fake system time, handle issues with
+WebRTC, give a list of suggestions of features you may want to change via
+about:config, spoof headers and *more*.
+
+[chameleon]: https://addons.mozilla.org/en-US/firefox/addon/chameleon-ext/
+[chameleon_hp]: https://github.com/sereneblue/chameleon
+
+---
+
 ##### [Cookiebro][cookiebro]
 
 [Reddit discussion][cookiebro_hp]
@@ -101,7 +135,7 @@ anything but it helps to minimize tracking.
 
 ##### [Google search link fix](https://addons.mozilla.org/en-US/firefox/addon/google-search-link-fix/)
 
-[Github](https://github.com/palant/searchlinkfix)
+[GitHub](https://github.com/palant/searchlinkfix)
 
 Google's search results contain tracking links that tell to the engine where a user goes (on which search result they
 click). The add-on cuts all unwanted stuff from a link so a user can copy or or open it.
@@ -126,7 +160,7 @@ Yet another easy to use extension from EEF. It blocks some trackers without brea
 
 ##### [Simple Translate](https://addons.mozilla.org/en-US/firefox/addon/simple-translate/)
 
-[Github](https://github.com/sienori/simple-translate)
+[GitHub](https://github.com/sienori/simple-translate)
 
 Set up the add-on (piece of cake). Select text and press on translate buble. Read the translation. That's it.
 
@@ -134,13 +168,13 @@ Set up the add-on (piece of cake). Select text and press on translate buble. Rea
 
 ##### [uBlock Origin](https://addons.mozilla.org/en-US/firefox/addon/ublock-origin/)
 
-It is the 23rd of January. The add-on has **4,854,756** users.
+It is the 5th of May. The add-on has **4,816,879** users.
 
 ---
 
 ##### [Firefox Multi-Account Containers](https://addons.mozilla.org/en-US/firefox/addon/multi-account-containers/)
 
-[Github](https://github.com/mozilla/multi-account-containers/#readme)
+[GitHub](https://github.com/mozilla/multi-account-containers/#readme)
 
 Heavy artillery for privacy. It helps to isolate sites by grouping them into containers by category such as "work" or
 "banking".
@@ -149,7 +183,7 @@ Heavy artillery for privacy. It helps to isolate sites by grouping them into con
 
 ##### [Fixed Zoom](https://addons.mozilla.org/en-US/firefox/addon/fixed-zoom/)
 
-[Github](https://github.com/Enchufadoo/fixedzoom)
+[GitHub](https://github.com/Enchufadoo/fixedzoom)
 
 An extension that changes zoom behavior to mimic Google Chrome. Why it is not done by default?.. I prefer to set 125-133% zoom for all pages and manually change this for a handful of sites. The add-on lets me do that.
 
@@ -157,7 +191,7 @@ An extension that changes zoom behavior to mimic Google Chrome. Why it is not do
 
 ##### [Markdown Viewer Webext](https://addons.mozilla.org/en-US/firefox/addon/markdown-viewer-webext/)
 
-[Github](https://github.com/KeithLRobertson/markdown-viewer)
+[GitHub](https://github.com/KeithLRobertson/markdown-viewer)
 
 If .md file is not written in plain ASCII, UTF-8 has to be enabled in order to display all characters correctly: go to `about:config` and set `intl.charset.fallback.utf8_for_file` to true. See [this](https://github.com/KeithLRobertson/markdown-viewer#unicode-characters).
 
@@ -186,13 +220,27 @@ Turn on spell checking and select dictionary for the Russian language.
 
 ### Themes
 
-I use Dark theme and [*Firefox Color*][ff_color] extension on top of it. The extension allows choosing a custom [color scheme][colorscheme] that fits [Adapta-Nokto][adapta] theme I use.
+I use Dark theme and [*Firefox Color*][ff_color] extension on top of it.
+The extension allows choosing a custom [color scheme][colorscheme] that
+fits [Adapta-Nokto][adapta] theme I use.
+
+There is an issue with invisible text inside input fiels. One solution is
+to use the [add-on][fix_dark_theme].
 
 [ff_color]: https://addons.mozilla.org/en-US/firefox/addon/firefox-color-prod/
 [colorscheme]: https://color.firefox.com/?theme=XQAAAALUAAAAAAAAAABBKYhm849SCiazH1KEGccwS-xNVAVNrWV6_89xtxNWy3sM0X99YG7itotZ8sB9kkK0owJCyKXJNAryj9IJU_wtu72r-X3skC4prCeW-fnJweq-4xu9tLmeXj8UkSdZGnzwrWVCNr3bToa6Zufrkj2b7e0PqstuOnN1gdAzjKSHwEJvdQThz-ruhge78cW2PaG0mCwQPvE72cX8OQiA
 [adapta]: https://github.com/adapta-project/adapta-gtk-theme
+[fix_dark_theme]: https://addons.mozilla.org/en-US/firefox/addon/fix-dark-theme-input-boxes/
 
 ### Misc
+
+Other useful add-ons for me:
+
+* [Search by Image on Google](https://addons.mozilla.org/en-US/firefox/addon/search-by-image-on-google/)
+* [Octotree](https://addons.mozilla.org/en-US/firefox/addon/octotree/)
+* [Grammarly for Firefox](https://addons.mozilla.org/en-US/firefox/addon/grammarly-1/)
+
+UI settings walk-through:
 
 * General
     * Startup
@@ -244,7 +292,7 @@ I use Dark theme and [*Firefox Color*][ff_color] extension on top of it. The ext
         * [x] Trackers (recommended list)
         * [x] Cookies (Third-party trackers)
         * Send websites a “Do Not Track” signal that you don’t want to be tracked
-            * [x] Always
+            * [ ] Always
     * Cookies and Site Data
         * [x] Block cookies and site data
         * Keep until: They expire
