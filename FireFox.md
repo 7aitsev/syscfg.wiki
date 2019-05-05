@@ -197,6 +197,7 @@ I use Dark theme and [*Firefox Color*][ff_color] extension on top of it. The ext
 * General
     * Startup
         * [x] Restore previous session
+            * [x] Warn you when quitting the browser
         * [ ] Always check if Firefox is your default browser
     * Tabs
         * [x] Ctrl+Tab cycles through tabs in recently used order
@@ -227,7 +228,6 @@ I use Dark theme and [*Firefox Color*][ff_color] extension on top of it. The ext
     * Firefox Home Content
         * [x] Web Search
         * [x] Top Sites
-        * [ ] Recommended by Pocket
         * [ ] Highlights
         * [x] Snippets
 * Search
@@ -240,11 +240,9 @@ I use Dark theme and [*Firefox Color*][ff_color] extension on top of it. The ext
     * One-Click Search Engines
         [x] Google, [x] DuckDuckGo, [ ] Twitter, [x] Wikipedia
 * Privacy and security
-    * Content blocking
-        * [x] Trackers
-            * [x] Always (recommended list)
-        * [x] Third-Party Cookies
-            * [x] Trackers (recommended)
+    * Content blocking (Custom, In all windows)
+        * [x] Trackers (recommended list)
+        * [x] Cookies (Third-party trackers)
         * Send websites a “Do Not Track” signal that you don’t want to be tracked
             * [x] Always
     * Cookies and Site Data
@@ -263,12 +261,14 @@ I use Dark theme and [*Firefox Color*][ff_color] extension on top of it. The ext
         * [x] Open tabs
     * Permissions
         * Notifications -> Settings... -> [x] Block new requests asking to allow notifications
+        * [x] Block websites from automatically playing sound
         * [x] Block pop-up windows
         * [x] Warn you when websites try to install add-ons
         * [ ] Prevent accessibility services from accessing your browser
     * Firefox Data Collection and Use
         * [x] Allow Firefox to send technical and interaction data to Mozilla
             * [x] Allow Firefox to install and run studies
+            * [ ] Allow Firefox to make personalized extension recommendations
         * [x] Allow Firefox to send backlogged crash reports on your behalf
     * Security
         * [ ] Block dangerous and deceptive content
@@ -282,8 +282,5 @@ I use Dark theme and [*Firefox Color*][ff_color] extension on top of it. The ext
     * [x] History
     * [x] Open tabs
     * [ ] Logins
-    * [x] Addresses
     * [x] Add-ons
     * [x] Preferences
-
-<!--TODO: describe GUI settings or provide corresponding options for user.js>
