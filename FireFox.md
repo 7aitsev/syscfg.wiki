@@ -212,6 +212,35 @@ END
 update-mime-database ~/.local/share/mime
 ```
 
+---
+
+##### [FeedBro](https://addons.mozilla.org/en-US/firefox/addon/feedbroreader/)
+
+[Homepage](https://nodetics.com/feedbro)
+
+When my YouTube account had been unexpectedly suspended with no good reason, I found the extension, gave it a try, and the overall experience was positive. For me, the add-on serves as a robust replacement for YouTube's "Feeds" page. It allows you not only keep up with all your favorite YouTube channels, but also separate them by a theme using folders, as well as follow other's site content.
+
+A YouTube channel has two kinds of URLs:
+
+1. `https://www.youtube.com/channel/`*CHAN_ID*
+2. `https://www.youtube.com/user/`*CHAN_NAME*
+
+Let's add [PewDiePie](https://www.youtube.com/channel/UC-lHJZR3Gqxm24_Vd_AJ5Yw)'s channel to the feed reader. All you need is to build *a special link* that can be used by any RSS reader.
+
+For PewDiePie's channel, `CHAN_ID` is `UC-lHJZR3Gqxm24_Vd_AJ5Yw`, and `CHAN_NAME` - `PewDiePie`. You can see it by yourself when you look at the channels URL in an address bar of your browser:
+
+* `https://www.youtube.com/channel/UC-lHJZR3Gqxm24_Vd_AJ5Yw`
+* `https://www.youtube.com/user/PewDiePie`
+
+Now, append one of the links below with either *CHAN_ID* or *CHAN_NAME* depending on what you have for a channel. Sometimes channels may not have a user-friendly name.
+
+1. `https://www.youtube.com/feeds/videos.xml?channel_id=`*CHAN_ID*
+2. `https://www.youtube.com/feeds/videos.xml?user=`*CHAN_NAME*
+
+Hence, the resulting link for RSS reader would be either one of the following: `https://www.youtube.com/fees/videos.xml?channel_id=UC-lHJZR3Gqxm24_Vd_AJ5Yw` or `https://www.youtube.com/feeds/videos.xml?user=PewDiePie`.
+
+Now, open FeedBro and click on the "Add a new feed" button, then enter the link above into the "Feed URL" field, and press the "Save" button.
+
 ### Dictionary
 
 [Объединeнный словарь русской орфографии](https://addons.mozilla.org/en-US/firefox/addon/unified-russian-english-spell/)
@@ -239,6 +268,7 @@ Other useful add-ons for me:
 * [Search by Image on Google](https://addons.mozilla.org/en-US/firefox/addon/search-by-image-on-google/)
 * [Octotree](https://addons.mozilla.org/en-US/firefox/addon/octotree/)
 * [Grammarly for Firefox](https://addons.mozilla.org/en-US/firefox/addon/grammarly-1/)
+* [Dark Reader](https://addons.mozilla.org/en-US/firefox/addon/darkreader/)
 
 Where to test:
 
